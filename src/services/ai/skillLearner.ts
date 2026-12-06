@@ -34,7 +34,7 @@ export async function generateSkillLesson(
   targetCareer: string = 'Software Engineer',
   context: SkillLessonContext = {}
 ): Promise<SkillLesson> {
-  const response = await fetch('/api/ai/learn-skill', {
+  const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/ai/learn-skill`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
