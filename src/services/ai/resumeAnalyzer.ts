@@ -80,11 +80,22 @@ export async function analyzeResume(
       : input;
 
   try {
-    const response = await fetch('/api/ai/analyze-resume', {
+    const API_URL = import.meta.env.VITE_API_BASE_URL;
+
+    if (!API_URL) {
+      throw new Error('Backend API URL is not configured');
+    }
+
+    const response = await fetch(
+    `${API_URL.replace(/\/$/, '')}/api/ai/analyze-resume`,
+    {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+      },
       body: JSON.stringify(payload),
-    });
+    }
+  );
 
     if (response.ok) {
       const data = await response.json();
